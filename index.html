@@ -2,68 +2,1182 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>누구나 받을 수 있는 복지혜택 찾기</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description" content="복지 혜택을 어렵지 않게 찾아보세요. 나에게 맞는 지원 분야를 확인하고 공식 안내로 연결해 드려요.">
+    <title>복지나침반 — 나에게 맞는 복지 찾기</title>
     <style>
-        * {margin:0; padding:0; box-sizing:border-box; font-size:24px;}
-        body {background:#f8fafc; padding:30px; font-family:"Malgun Gothic",sans-serif;}
-        h1 {font-size:36px; text-align:center; margin-bottom:30px; color:#333;}
-        p {text-align:center; margin-bottom:40px; line-height:1.6;}
-        button {display:block; width:100%; padding:30px; background:#4f86f7; color:white; border:none; border-radius:16px; font-size:32px; font-weight:bold; cursor:pointer;}
-        select, .radio {width:100%; padding:20px; margin:20px 0; font-size:26px; border:2px solid #ccc; border-radius:12px;}
-        .card {background:white; padding:25px; border-radius:16px; margin:25px 0; box-shadow:0 2px 8px #00000015;}
-        .notice {background:#fff8cc; padding:20px; border-radius:12px; margin-top:40px; font-size:22px;}
+        :root {
+            color-scheme: light;
+            --ink: #172b26;
+            --muted: #64736d;
+            --green: #176b54;
+            --green-dark: #10513f;
+            --green-soft: #e8f3ec;
+            --coral: #e99b78;
+            --paper: #f6f7f2;
+            --white: #fff;
+            --line: #e4e9e3;
+            --shadow: 0 18px 55px rgba(34, 57, 48, .09);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; }
+        button, select, input { font: inherit; }
+        button, a, select, input { -webkit-tap-highlight-color: transparent; }
+        button { color: inherit; }
+
+        :focus-visible {
+            outline: 3px solid #e3976f;
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 20;
+            top: 12px;
+            left: 12px;
+            padding: 10px 16px;
+            transform: translateY(-160%);
+            border-radius: 8px;
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .skip-link:focus { transform: translateY(0); }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+
+        .site-header,
+        main,
+        .site-footer {
+            width: min(1120px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .site-header {
+            display: flex;
+            min-height: 88px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -.04em;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--green);
+            color: white;
+        }
+
+        .brand-mark svg { width: 23px; height: 23px; }
+
+        .header-link {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .header-link:hover { color: var(--green); }
+
+        .hero {
+            position: relative;
+            display: grid;
+            min-height: 500px;
+            grid-template-columns: 1.08fr .92fr;
+            align-items: center;
+            gap: 52px;
+            padding: 50px 0 74px;
+        }
+
+        .hero-copy { position: relative; z-index: 1; }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 18px;
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .06em;
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--coral);
+        }
+
+        h1, h2, h3, p { margin-top: 0; }
+
+        h1 {
+            max-width: 610px;
+            margin-bottom: 20px;
+            font-size: clamp(42px, 5.3vw, 66px);
+            font-weight: 850;
+            letter-spacing: -.075em;
+            line-height: 1.2;
+        }
+
+        h1 em {
+            color: var(--green);
+            font-style: normal;
+        }
+
+        .hero-description {
+            max-width: 480px;
+            margin-bottom: 30px;
+            color: var(--muted);
+            font-size: 17px;
+            word-break: keep-all;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 54px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 24px;
+            border: 0;
+            border-radius: 13px;
+            background: var(--green);
+            color: var(--white);
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background .18s ease, transform .18s ease;
+        }
+
+        .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+        .button svg { width: 18px; height: 18px; }
+        .button-secondary { background: #edf2ee; color: var(--green-dark); }
+        .button-secondary:hover { background: #e2ebe4; }
+        .button-text { min-height: 48px; padding-inline: 14px; background: transparent; color: var(--muted); }
+        .button-text:hover { background: #f2f5f2; color: var(--ink); }
+
+        .hero-notes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 20px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .hero-notes span { display: inline-flex; align-items: center; gap: 6px; }
+        .hero-notes svg { width: 15px; height: 15px; color: var(--green); }
+
+        .hero-art {
+            position: relative;
+            display: grid;
+            min-height: 370px;
+            place-items: center;
+            border-radius: 42% 58% 58% 42% / 46% 43% 57% 54%;
+            background: #e7eee5;
+        }
+
+        .hero-art::before,
+        .hero-art::after {
+            position: absolute;
+            content: "";
+            border-radius: 50%;
+        }
+
+        .hero-art::before {
+            top: 13%;
+            right: 12%;
+            width: 42px;
+            height: 42px;
+            background: #f0c4a8;
+        }
+
+        .hero-art::after {
+            bottom: 13%;
+            left: 12%;
+            width: 18px;
+            height: 18px;
+            background: #9dc9ae;
+        }
+
+        .preview-card {
+            position: relative;
+            z-index: 1;
+            width: min(320px, 78%);
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,.85);
+            border-radius: 22px;
+            background: rgba(255,255,255,.94);
+            box-shadow: var(--shadow);
+            transform: rotate(-2deg);
+        }
+
+        .preview-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .preview-label span:last-child {
+            padding: 4px 9px;
+            border-radius: 20px;
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+        .preview-title { margin-bottom: 15px; font-size: 20px; font-weight: 800; letter-spacing: -.04em; }
+
+        .preview-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-top: 1px solid #edf0ec;
+        }
+
+        .preview-icon {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 12px;
+            background: #f4eee8;
+            font-size: 18px;
+        }
+
+        .preview-row:nth-of-type(3) .preview-icon { background: #e8f3ec; }
+        .preview-row:nth-of-type(4) .preview-icon { background: #f8f0d9; }
+        .preview-row strong, .preview-row small { display: block; }
+        .preview-row strong { font-size: 13px; }
+        .preview-row small { color: var(--muted); font-size: 11px; }
+
+        .float-note {
+            position: absolute;
+            right: -5px;
+            bottom: 34px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 16px;
+            border-radius: 13px;
+            background: var(--ink);
+            box-shadow: var(--shadow);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            transform: rotate(2deg);
+        }
+
+        .float-note span { color: #acd8bd; font-size: 17px; }
+
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 100px;
+            padding: 24px 12px;
+            border-block: 1px solid var(--line);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 4px 16px;
+        }
+
+        .trust-item + .trust-item { border-left: 1px solid var(--line); }
+
+        .trust-icon {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+        .trust-icon svg { width: 20px; height: 20px; }
+        .trust-item strong, .trust-item small { display: block; }
+        .trust-item strong { font-size: 13px; }
+        .trust-item small { color: var(--muted); font-size: 11px; }
+
+        .finder-section { scroll-margin-top: 28px; padding-bottom: 104px; }
+
+        .section-heading {
+            max-width: 620px;
+            margin: 0 auto 34px;
+            text-align: center;
+        }
+
+        .section-heading .eyebrow { margin-bottom: 10px; }
+
+        h2 {
+            margin-bottom: 12px;
+            font-size: clamp(30px, 4vw, 42px);
+            font-weight: 850;
+            letter-spacing: -.065em;
+            line-height: 1.25;
+        }
+
+        .section-heading p:last-child { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+
+        .finder-card {
+            width: min(760px, 100%);
+            margin-inline: auto;
+            padding: clamp(24px, 5vw, 48px);
+            border: 1px solid rgba(222, 230, 222, .8);
+            border-radius: 24px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .progress-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .progress-top strong { font-size: 14px; }
+        .progress-top span { color: var(--muted); font-size: 12px; }
+
+        .progress-track {
+            height: 6px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #edf1ed;
+        }
+
+        .progress-fill {
+            width: 33.333%;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--green);
+            transition: width .25s ease;
+        }
+
+        .wizard-step { padding-top: 34px; }
+        .wizard-step[hidden], [hidden] { display: none !important; }
+
+        .step-heading {
+            margin-bottom: 7px;
+            font-size: 25px;
+            font-weight: 850;
+            letter-spacing: -.055em;
+            line-height: 1.35;
+        }
+
+        .step-description { margin-bottom: 22px; color: var(--muted); font-size: 13px; }
+
+        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .field label, .field-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 800; }
+
+        .select-wrap { position: relative; }
+
+        select {
+            width: 100%;
+            min-height: 54px;
+            appearance: none;
+            padding: 0 42px 0 14px;
+            border: 1px solid #dce4dc;
+            border-radius: 12px;
+            background: #fff;
+            color: var(--ink);
+        }
+
+        select:invalid { color: #7d8983; }
+        .select-wrap svg { position: absolute; top: 19px; right: 14px; width: 16px; pointer-events: none; color: var(--muted); }
+
+        .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+
+        .choice {
+            display: flex;
+            min-height: 66px;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            border: 1px solid #e2e8e2;
+            border-radius: 13px;
+            background: #fff;
+            cursor: pointer;
+            transition: border-color .16s ease, background .16s ease;
+        }
+
+        .choice:hover { border-color: #9cbeaa; background: #fbfdfb; }
+        .choice:has(input:checked) { border-color: var(--green); background: #f2f8f3; }
+        .choice input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; accent-color: var(--green); }
+        .choice strong, .choice small { display: block; }
+        .choice strong { font-size: 13px; }
+        .choice small { color: var(--muted); font-size: 11px; }
+
+        .privacy-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 22px 0 0;
+            padding: 13px 14px;
+            border-radius: 11px;
+            background: #f5f7f3;
+            color: var(--muted);
+            font-size: 11px;
+            word-break: keep-all;
+        }
+
+        .privacy-note svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 2px; color: var(--green); }
+
+        .wizard-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .wizard-actions .button { min-width: 128px; }
+        .result-heading { margin: 0 0 8px; font-size: 27px; letter-spacing: -.055em; }
+        .result-intro { margin-bottom: 20px; color: var(--muted); font-size: 13px; }
+        .result-context { margin-bottom: 20px; color: var(--green-dark); font-size: 12px; font-weight: 700; }
+        .recommendation-list { display: grid; gap: 12px; }
+
+        .recommendation {
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: #fff;
+        }
+
+        .recommendation-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .recommendation-icon { font-size: 21px; }
+        .recommendation h4 { margin: 0; font-size: 15px; letter-spacing: -.025em; }
+        .recommendation-badge { margin-left: auto; padding: 3px 8px; border-radius: 20px; background: var(--green-soft); color: var(--green); font-size: 10px; font-weight: 800; white-space: nowrap; }
+        .recommendation-badge.planned { background: #fff1df; color: #885a24; }
+        .recommendation-value { margin: 0 0 8px; color: var(--green-dark); font-size: 16px; font-weight: 850; letter-spacing: -.03em; }
+        .recommendation-summary, .recommendation-reason, .recommendation-eligibility { margin: 0 0 10px; color: var(--muted); font-size: 12px; word-break: keep-all; }
+        .recommendation-reason { color: var(--ink); }
+        .recommendation-reason strong { color: var(--green); }
+        .recommendation-eligibility { padding: 11px 12px; border-radius: 10px; background: #f5f7f3; }
+        .recommendation-source { display: inline-flex; align-items: center; gap: 5px; color: var(--green); font-size: 12px; font-weight: 800; text-underline-offset: 3px; }
+        .recommendation-source + .recommendation-source { margin-left: 12px; }
+
+        .result-disclaimer {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #fff7ea;
+            color: #715837;
+            font-size: 12px;
+            word-break: keep-all;
+        }
+
+        .eligibility-help { background: #eef6f0; color: var(--ink); }
+        .eligibility-help p { margin: 0 0 9px; }
+        .eligibility-help p:last-of-type { margin-bottom: 12px; }
+        .eligibility-help a + a { margin-left: 12px; }
+
+        .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+        .how-section {
+            margin-bottom: 98px;
+            padding: 62px 0;
+            border-radius: 28px;
+            background: #eaf1e9;
+        }
+
+        .how-inner { width: min(930px, calc(100% - 48px)); margin-inline: auto; }
+        .how-section .section-heading { margin-bottom: 30px; }
+
+        .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+        .how-card {
+            padding: 21px;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 16px;
+            background: rgba(255,255,255,.75);
+        }
+
+        .how-number {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            margin-bottom: 15px;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--green);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .how-card h3 { margin-bottom: 7px; font-size: 14px; }
+        .how-card p { margin-bottom: 0; color: var(--muted); font-size: 12px; word-break: keep-all; }
+
+        .site-footer {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 30px 0 42px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .footer-brand { margin-bottom: 6px; color: var(--ink); font-size: 13px; font-weight: 800; }
+        .site-footer p { max-width: 520px; margin-bottom: 0; word-break: keep-all; }
+        .footer-link { color: var(--green); font-weight: 800; text-underline-offset: 3px; white-space: nowrap; }
+
+        @media (max-width: 760px) {
+            .site-header, main, .site-footer { width: min(100% - 36px, 560px); }
+            .site-header { min-height: 72px; }
+            .hero { min-height: 0; grid-template-columns: 1fr; gap: 34px; padding: 42px 0 54px; }
+            h1 { font-size: clamp(40px, 11vw, 58px); }
+            .hero-description { font-size: 15px; }
+            .hero-art { min-height: 320px; }
+            .preview-card { width: min(320px, 76%); }
+            .float-note { right: 2px; bottom: 23px; }
+            .trust-strip { margin-bottom: 74px; padding: 18px 0; }
+            .trust-item { flex-direction: column; gap: 6px; padding: 6px 8px; text-align: center; }
+            .trust-item strong { font-size: 11px; }
+            .trust-item small { font-size: 10px; }
+            .trust-icon { width: 36px; height: 36px; }
+            .finder-section { padding-bottom: 74px; }
+            .finder-card { padding: 24px 20px; }
+            .how-section { margin-bottom: 70px; padding: 48px 0; border-radius: 20px; }
+            .how-inner { width: min(100% - 36px, 560px); }
+            .how-grid { grid-template-columns: 1fr; gap: 10px; }
+            .how-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; padding: 16px; }
+            .how-number { grid-row: span 2; margin-bottom: 0; }
+            .how-card h3 { align-self: end; }
+            .site-footer { flex-direction: column; gap: 12px; padding-bottom: 30px; }
+        }
+
+        @media (max-width: 480px) {
+            .site-header, main, .site-footer { width: calc(100% - 32px); }
+            .header-link { font-size: 12px; }
+            .hero { padding-top: 34px; }
+            .hero-notes { gap: 10px; font-size: 11px; }
+            .hero-art { min-height: 285px; }
+            .preview-card { padding: 20px; }
+            .trust-item { padding-inline: 4px; }
+            .trust-icon { width: 32px; height: 32px; }
+            .trust-item strong { font-size: 10px; }
+            .trust-item small { font-size: 9px; }
+            .field-grid, .choice-grid { grid-template-columns: 1fr; }
+            .field-grid { gap: 12px; }
+            .step-heading { font-size: 22px; }
+            .wizard-actions .button { min-width: 0; flex: 1; padding-inline: 14px; }
+            .result-heading { font-size: 23px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: .01ms !important; }
+        }
     </style>
 </head>
 <body>
-    <h1>🤍 나의 복지혜택이 뭐 있지 </h1>
-    <p>어렵지 않아요<br>받으실 수 있는 혜택을 찾아드려요.<br>몇가지만 입력해 주세요.</p>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="복지나침반 홈">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3.5 14.2 9.8 20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.2L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                </svg>
+            </span>
+            복지나침반
+        </a>
+        <a class="header-link" href="#how-it-works">이용 방법 <span aria-hidden="true">↗</span></a>
+    </header>
 
-    <button onclick="goPage2()">✅ 복지 찾기 시작하기</button>
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>복지 찾기, 어렵지 않게</p>
+                <h1 id="hero-title">몰라서 놓치는 혜택,<br><em>쉽게 찾아봐요.</em></h1>
+                <p class="hero-description">사는 곳과 필요한 도움을 알려주시면, 먼저 살펴볼 복지 정보를 안내해 드릴게요. 복잡한 용어 대신 쉬운 말로 시작해요.</p>
+                <a class="button" href="#finder">
+                    내게 맞는 복지 찾기
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <div class="hero-notes" aria-label="서비스 안내">
+                    <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>간단한 질문 3단계</span>
+                    <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>입력 정보 저장 안 함</span>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="preview-card">
+                    <div class="preview-label"><span>복지 정보 미리보기</span><span>나에게 맞게</span></div>
+                    <div class="preview-title">어떤 도움이 필요하세요?</div>
+                    <div class="preview-row">
+                        <span class="preview-icon">🏡</span>
+                        <span><strong>주거와 생활</strong><small>생활에 필요한 지원 찾아보기</small></span>
+                    </div>
+                    <div class="preview-row">
+                        <span class="preview-icon">🌱</span>
+                        <span><strong>아이와 가족</strong><small>가족에게 필요한 지원 찾아보기</small></span>
+                    </div>
+                    <div class="preview-row">
+                        <span class="preview-icon">☀️</span>
+                        <span><strong>청년과 어르신</strong><small>생애 시기별 복지 정보 살펴보기</small></span>
+                    </div>
+                </div>
+                <div class="float-note"><span aria-hidden="true">✦</span>복잡한 신청 기준은 공식 안내에서</div>
+            </div>
+        </section>
 
-<script>
-function goPage2(){
-    document.body.innerHTML = `
-    <h1>📝 간단하게만 골라주세요</h1>
-    <p>직접 쓰는 것보다, 보고 고르기만 하면 됩니다!</p>
-    <select>
-        <option>1. 거주지가 어딘가요?</option>
-    </select>
-    <select>
-        <option>2. 올해 나이가 어떻게 되세요?</option>
-    </select>
-    <select>
-        <option>3. 같이 사는 식구는 모두 몇 명이에요?</option>
-    </select>
-    <div class="radio">
-        4. 한부모 가정, 장애, 기초수급자에 해당하세요?<br>
-        <input type="radio"> 네 &nbsp;&nbsp; <input type="radio"> 아니오
-    </div>
-    <select>
-        <option>5. 한 달 가족 수입은 어느 정도예요?</option>
-    </select>
-    <button onclick="goPage3()">다음</button>
-    `;
-}
+        <section class="trust-strip" aria-label="이용 안내">
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.5-2.9 7.7-7 10-4.1-2.3-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><strong>개인정보를 저장하지 않아요</strong><small>답변은 이 화면에서만 사용해요</small></span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span><strong>짧은 질문으로 시작해요</strong><small>필요한 정보만 가볍게 골라요</small></span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h14v13H5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h8M8 12h8m-8 3h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span><strong>공식 안내를 함께 확인해요</strong><small>최종 기준은 담당 기관에서 확인</small></span>
+            </div>
+        </section>
 
-function goPage3(){
-    document.body.innerHTML = `
-    <h1>🎉 지금 신청해 볼 수 있는 혜택이에요!</h1>
-    <div class="card">
-        <h3>▫️ 아동수당</h3>
-        <p>👉 아이 한 명씩 매달 지원금을 받으실 수 있어요</p>
-        <button>신청하는 법 보기</button>
-    </div>
-    <div class="card">
-        <h3>▫️ 기초연금</h3>
-        <p>👉 어르신께 매달 드리는 지원금이에요</p>
-        <button>신청하는 법 보기</button>
-    </div>
-    <div class="notice">
-        💛 참고로 알려드린 것이에요.<br>최종적으로 받을 수 있는지는 가까운 주민센터에서 꼭 확인하셔야 합니다.
-    </div>
-    `;
-}
-</script>
+        <section class="finder-section" id="finder" aria-labelledby="finder-title">
+            <div class="section-heading">
+                <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>나에게 맞는 복지 찾기</p>
+                <h2 id="finder-title">몇 가지만 골라볼까요?</h2>
+                <p>정확한 주소·소득·주민등록번호를 묻지 않아요. 답변은 서버로 전송하거나 저장하지 않으며 언제든 다시 시작할 수 있어요.</p>
+            </div>
+
+            <div class="finder-card">
+                <form id="welfare-form" novalidate>
+                    <div class="progress-top">
+                        <strong id="step-title">기본 정보를 알려주세요</strong>
+                        <span id="step-count">1 / 3</span>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-label="설문 진행률" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+
+                    <section class="wizard-step" data-step="0" aria-labelledby="step-1-title">
+                        <h3 class="step-heading" id="step-1-title" tabindex="-1">어디에 사시고, 누구의 혜택을 찾으세요?</h3>
+                        <p class="step-description">시·도와 혜택을 찾을 분의 연령대를 골라주세요. 2026년 아동수당 지급 연령을 반영했어요.</p>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="region">사는 곳 <span aria-hidden="true">*</span></label>
+                                <div class="select-wrap">
+                                    <select id="region" name="region" required>
+                                        <option value="" selected disabled>시·도를 선택해 주세요</option>
+                                        <option>서울특별시</option><option>부산광역시</option><option>대구광역시</option>
+                                        <option>인천광역시</option><option>광주광역시</option><option>대전광역시</option>
+                                        <option>울산광역시</option><option>세종특별자치시</option><option>경기도</option>
+                                        <option>강원특별자치도</option><option>충청북도</option><option>충청남도</option>
+                                        <option>전북특별자치도</option><option>전라남도</option><option>경상북도</option>
+                                        <option>경상남도</option><option>제주특별자치도</option>
+                                    </select>
+                                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="age">혜택을 찾을 분의 연령대 <span aria-hidden="true">*</span></label>
+                                <div class="select-wrap">
+                                    <select id="age" name="age" required>
+                                        <option value="" selected disabled>연령대를 선택해 주세요</option>
+                                        <option value="baby">만 0~23개월</option>
+                                        <option value="child">만 2~8세</option>
+                                        <option value="school">만 9~18세</option>
+                                        <option value="youth">만 19~34세</option>
+                                        <option value="adult">만 35~64세</option>
+                                        <option value="senior">만 65세 이상</option>
+                                    </select>
+                                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="wizard-step" data-step="1" aria-labelledby="step-2-title" hidden>
+                        <h3 class="step-heading" id="step-2-title" tabindex="-1">어떤 도움이 필요하세요?</h3>
+                        <p class="step-description">여러 개를 골라도 괜찮아요. 잘 모르겠으면 건너뛰어도 돼요.</p>
+                        <fieldset style="border:0;padding:0;margin:0">
+                            <legend class="field-label">관심 있는 분야 <span style="font-weight:400;color:var(--muted)">(선택)</span></legend>
+                            <div class="choice-grid">
+                                <label class="choice"><input type="checkbox" name="interest" value="family"><span><strong>아이와 가족</strong><small>양육, 교육, 돌봄</small></span></label>
+                                <label class="choice"><input type="checkbox" name="interest" value="housing"><span><strong>주거와 생활</strong><small>주거비, 생활 안정</small></span></label>
+                                <label class="choice"><input type="checkbox" name="interest" value="youth"><span><strong>일자리와 자립</strong><small>취업, 구직, 자립 지원</small></span></label>
+                                <label class="choice"><input type="checkbox" name="interest" value="disability"><span><strong>장애인 지원</strong><small>생활, 돌봄, 이동</small></span></label>
+                                <label class="choice"><input type="checkbox" name="interest" value="single-parent"><span><strong>한부모 가족</strong><small>가족 돌봄과 생활 지원</small></span></label>
+                                <label class="choice"><input type="checkbox" name="interest" value="senior"><span><strong>어르신 생활</strong><small>건강, 돌봄, 노후 생활</small></span></label>
+                            </div>
+                        </fieldset>
+                    </section>
+
+                    <section class="wizard-step" data-step="2" aria-labelledby="step-3-title" hidden>
+                        <h3 class="step-heading" id="step-3-title" tabindex="-1">더 살펴볼 상황이 있나요?</h3>
+                        <p class="step-description">복지 상담 실무의 확인 순서를 참고해 아는 내용만 골라주세요. 모르면 건너뛰어도 괜찮아요.</p>
+                        <fieldset style="border:0;padding:0;margin:0">
+                            <legend class="field-label">함께 확인할 상황 <span style="font-weight:400;color:var(--muted)">(선택)</span></legend>
+                            <div class="choice-grid">
+                                <label class="choice"><input type="checkbox" name="situation" value="basic"><span><strong>기초생활보장 급여를 받고 있어요</strong><small>변경·추가 지원 정보 살펴보기</small></span></label>
+                                <label class="choice"><input type="checkbox" name="situation" value="near-poverty"><span><strong>차상위계층에 해당해요</strong><small>확인해 볼 수 있는 지원 분야</small></span></label>
+                                <label class="choice"><input type="checkbox" name="situation" value="disability"><span><strong>장애 등록이 되어 있어요</strong><small>장애인 복지 정보 살펴보기</small></span></label>
+                                <label class="choice"><input type="checkbox" name="situation" value="single-parent"><span><strong>한부모 가족이에요</strong><small>가족 지원 정보 살펴보기</small></span></label>
+                                <label class="choice"><input type="checkbox" name="situation" value="unknown-benefit-class"><span><strong>기초생활·차상위인지 잘 모르겠어요</strong><small>계층을 단정하지 않고 확인 방법 안내받기</small></span></label>
+                            </div>
+                        </fieldset>
+                        <p class="privacy-note">
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 8V6a4 4 0 0 1 8 0v2m-9 0h10v9H5V8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="12" r="1" fill="currentColor"/></svg>
+                            주민등록번호를 입력하지 마세요. 이 페이지는 주민등록번호를 조회·전송·저장하지 않으며, 수급 계층은 번호만으로 알 수 없어요. 소득·재산·가구원 수 등을 공식 기관에서 확인해야 합니다.
+                        </p>
+                    </section>
+
+                    <div class="wizard-actions">
+                        <button class="button button-text" id="back-button" type="button" hidden>이전</button>
+                        <button class="button" id="next-button" type="button">
+                            다음
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button class="button" id="submit-button" type="submit" hidden>추천 정보 보기</button>
+                    </div>
+                </form>
+
+                <section id="results" aria-labelledby="results-title" hidden>
+                    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>예상 혜택 후보</p>
+                    <h3 class="result-heading" id="results-title" tabindex="-1">받을 수 있는지 살펴볼 제도예요.</h3>
+                    <p class="result-intro">선택하신 조건과 관련된 실제 제도, 예상 지원 내용, 주요 기준을 보여드려요.</p>
+                    <p class="result-context" id="result-context"></p>
+                    <div class="recommendation-list" id="recommendation-list"></div>
+                    <div class="result-disclaimer eligibility-help" id="eligibility-help" hidden>
+                        <p><strong>기초생활·차상위 여부를 모르셔도 괜찮아요.</strong> 이 웹은 주민등록번호 기반 조회·전송 기능이 없어요. 번호만으로 계층을 판정할 수도 없으니 여기에 입력하지 마세요. 선택 항목은 자동으로 바뀌지 않습니다.</p>
+                        <p>정확한 자격은 소득·재산·가구원 수 등을 확인해야 해요. 본인 인증이 필요한 확인은 복지로의 <strong>복지멤버십(맞춤형 급여 안내)</strong>에서 직접 진행하거나, 주소지 행정복지센터 또는 보건복지상담센터에 문의해 주세요.</p>
+                        <a class="recommendation-source" href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener noreferrer">복지로에서 복지멤버십 확인 ↗</a>
+                        <a class="recommendation-source" href="tel:129">보건복지상담센터 129 전화하기</a>
+                    </div>
+                    <div class="result-disclaimer"><strong>예상 안내이며 확정 금액이 아니에요.</strong> 금액은 2026년 공식 자료 기준의 대표액 또는 최대액이고, 소득·재산·가구원 수·거주 시군구·서비스 이용 여부에 따라 달라집니다. 2027년 계획은 현재 시행 중인 지원과 구분해 표시했어요. 각 카드의 담당 기관 자료에서 신청 자격과 최신 공고를 확인해 주세요.</div>
+                    <div class="result-actions">
+                        <button class="button" id="restart-button" type="button">다시 찾아보기</button>
+                    </div>
+                </section>
+                <p class="visually-hidden" id="live-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+        <div class="how-inner">
+            <div class="section-heading">
+                <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>이용 방법</p>
+                <h2 id="how-title">천천히, 하나씩 확인해요.</h2>
+                <p>복지 정보를 처음 찾는 분도 편하게 따라올 수 있도록 준비했어요.</p>
+            </div>
+            <div class="how-grid">
+                <article class="how-card"><span class="how-number" aria-hidden="true">01</span><h3>간단히 골라요</h3><p>거주 지역과 연령대, 필요한 도움을 알려주세요.</p></article>
+                <article class="how-card"><span class="how-number" aria-hidden="true">02</span><h3>관련 분야를 확인해요</h3><p>살펴볼 만한 제도와 지원 분야를 쉬운 말로 모아드려요.</p></article>
+                <article class="how-card"><span class="how-number" aria-hidden="true">03</span><h3>공식 안내에서 확인해요</h3><p>정확한 자격과 신청 방법은 복지로 또는 주민센터에서 확인해 주세요.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div>
+            <div class="footer-brand">복지나침반</div>
+            <p>이 페이지의 안내는 복지 정보를 찾기 위한 참고 자료이며, 실제 지원 대상 여부를 판정하거나 신청을 대신하지 않습니다.</p>
+        </div>
+        <a class="footer-link" href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener noreferrer">복지로 공식 홈페이지 <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <script>
+        (() => {
+            const form = document.querySelector("#welfare-form");
+            const steps = Array.from(document.querySelectorAll(".wizard-step"));
+            const progress = document.querySelector(".progress-track");
+            const progressFill = document.querySelector("#progress-fill");
+            const stepTitle = document.querySelector("#step-title");
+            const stepCount = document.querySelector("#step-count");
+            const backButton = document.querySelector("#back-button");
+            const nextButton = document.querySelector("#next-button");
+            const submitButton = document.querySelector("#submit-button");
+            const results = document.querySelector("#results");
+            const liveStatus = document.querySelector("#live-status");
+            const titles = ["기본 정보를 알려주세요", "필요한 도움을 골라주세요", "추가로 살펴볼 상황을 알려주세요"];
+            let currentStep = 0;
+
+            function renderStep(index, moveFocus) {
+                currentStep = index;
+                steps.forEach((step, stepIndex) => {
+                    step.hidden = stepIndex !== index;
+                });
+                stepTitle.textContent = titles[index];
+                stepCount.textContent = `${index + 1} / ${steps.length}`;
+                progress.setAttribute("aria-valuenow", String(index + 1));
+                progressFill.style.width = `${((index + 1) / steps.length) * 100}%`;
+                backButton.hidden = index === 0;
+                nextButton.hidden = index === steps.length - 1;
+                submitButton.hidden = index !== steps.length - 1;
+
+                if (moveFocus) {
+                    const heading = steps[index].querySelector(".step-heading");
+                    heading.focus();
+                    liveStatus.textContent = `${index + 1}단계. ${titles[index]}`;
+                }
+            }
+
+            function validateCurrentStep() {
+                const requiredFields = steps[currentStep].querySelectorAll("[required]");
+                for (const field of requiredFields) {
+                    if (!field.checkValidity()) {
+                        field.reportValidity();
+                        field.focus();
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            function getCheckedValues(name) {
+                return Array.from(form.querySelectorAll(`input[name="${name}"]:checked`), input => input.value);
+            }
+
+            function buildRecommendations() {
+                const age = form.elements.age.value;
+                const interests = getCheckedValues("interest");
+                const situations = getCheckedValues("situation");
+                const recommendations = new Map();
+                const catalog = {
+                    childAllowance: {
+                        title: "아동수당",
+                        icon: "🌱",
+                        period: "2026 기준",
+                        amount: "월 10만~13만 원",
+                        summary: "만 9세 미만 아동에게 매달 지급해요. 기본액은 월 10만 원이며, 비수도권·인구감소지역과 지급 방식에 따라 추가될 수 있어요.",
+                        eligibility: "소득 제한은 없어요. 2026년 지급 연령은 만 9세 미만이며, 추가액은 시·군·구와 현금·지역화폐 지급 여부에 따라 달라요.",
+                        source: [{ label: "보건복지부 2026년 아동수당 안내", url: "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1490257" }]
+                    },
+                    parentBenefit: {
+                        title: "부모급여",
+                        icon: "🍼",
+                        period: "2026 기준",
+                        amount: "0세 월 100만 원 · 1세 월 50만 원",
+                        summary: "출산 후 0~23개월 영아를 키우는 가정에 현금 또는 보육료·종일제 돌봄 바우처로 지원해요.",
+                        eligibility: "어린이집이나 종일제 돌봄 이용 여부에 따라 실제 현금 수령액이 달라질 수 있어요.",
+                        source: [{ label: "보건복지부 부모급여 안내", url: "https://www.mohw.go.kr/menu.es?mid=a10711030600" }]
+                    },
+                    firstMeeting: {
+                        title: "첫만남이용권",
+                        icon: "🎁",
+                        period: "출생가정",
+                        amount: "첫째 200만 원 · 둘째 이상 300만 원",
+                        summary: "출생 아동 양육에 드는 초기 비용을 국민행복카드 바우처로 지원해요.",
+                        eligibility: "2024년 이후 출생아는 출생일로부터 2년 안에 신청·사용해야 해요. 출생순위에 따라 금액이 달라요.",
+                        source: [{ label: "정부24 첫만남이용권 상세", url: "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/135200005015" }]
+                    },
+                    childcare: {
+                        title: "아이돌봄서비스",
+                        icon: "🏡",
+                        period: "가구별 지원",
+                        amount: "아이돌보미 방문 돌봄 · 이용료 차등 지원",
+                        summary: "아이돌보미가 가정에 방문해 돌봄을 제공해요. 정부지원 금액과 본인부담금은 이용시간과 가구 유형에 따라 달라요.",
+                        eligibility: "양육공백이 있는 만 12세 이하 아동 가정 등이 대상이에요. 자녀 나이, 소득유형, 이용시간을 확인해야 해요.",
+                        source: [{ label: "아이돌봄서비스 공식 안내", url: "https://www.idolbom.go.kr/" }]
+                    },
+                    educationBenefit: {
+                        title: "교육급여",
+                        icon: "📚",
+                        period: "2026 기준",
+                        amount: "교육활동지원비 등 학비 지원",
+                        summary: "저소득 초·중·고 학생에게 교육활동지원비를 지원하고, 고등학생은 교과서·입학금·수업료 지원도 확인할 수 있어요.",
+                        eligibility: "2026년 기준 교육급여 선정기준은 소득인정액이 기준 중위소득 50% 이하예요. 가구원 수에 따라 기준액이 달라요.",
+                        source: [{ label: "보건복지부 2026년 급여 기준", url: "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1487098" }]
+                    },
+                    schoolCosts: {
+                        title: "초·중·고 교육비 지원",
+                        icon: "✏️",
+                        period: "교육청별 기준",
+                        amount: "급식비·방과후 자유수강권·PC·인터넷 등",
+                        summary: "교육급여와 별도로, 교육청이 운영하는 저소득층 학생 교육비 지원을 확인할 수 있어요.",
+                        eligibility: "지원 항목과 소득 기준은 시·도 교육청과 학생 상황에 따라 달라요. 교육비 원클릭에서 지역별 안내를 확인해 주세요.",
+                        source: [{ label: "교육비 원클릭 신청 시스템", url: "https://oneclick.neis.go.kr/nxui/index.html" }]
+                    },
+                    employment: {
+                        title: "국민취업지원제도",
+                        icon: "🧭",
+                        period: "고용24 제도 안내",
+                        amount: "Ⅰ유형 구직촉진수당 월 60만 원 × 6개월",
+                        summary: "취업상담·훈련·일자리 연계와 함께, Ⅰ유형은 요건을 충족하면 구직촉진수당을 받을 수 있어요.",
+                        eligibility: "수당은 Ⅰ유형 수급자격 인정과 취업활동계획·구직활동 이행이 필요해요. 청년은 Ⅱ유형으로 취업지원서비스를 신청할 수도 있어요.",
+                        source: [{ label: "고용24 국민취업지원제도 안내", url: "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do" }]
+                    },
+                    youthHousing: {
+                        title: "청년 월세 지원",
+                        icon: "🏠",
+                        period: "2027년 계획",
+                        planned: true,
+                        amount: "월 최대 20만 원 · 최장 2년 계획",
+                        summary: "국토교통부가 무주택 청년의 월세 부담을 낮추기 위해 발표한 2027년 지원 계획이에요.",
+                        eligibility: "현재 신청 가능한 확정 사업이 아니에요. 시행 여부와 연령·소득·주택 요건은 추후 공식 공고를 확인해야 해요.",
+                        source: [{ label: "국토교통부 2027년 청년 주거지원 계획", url: "https://blog.naver.com/PostView.naver?blogId=mltmkr&logNo=224512699261" }]
+                    },
+                    housingBenefit: {
+                        title: "주거급여",
+                        icon: "🏠",
+                        period: "2026 기준",
+                        amount: "월세 일부 또는 집수리 지원",
+                        summary: "임차가구에는 기준임대료 범위에서 임차급여를, 자가가구에는 주택 수선비를 지원해요.",
+                        eligibility: "2026년 선정기준은 소득인정액 기준 중위소득 48% 이하예요. 예: 1인 가구 월 123만 834원, 4인 가구 월 311만 7,474원 이하. 실제 지급액은 지역·가구원 수·임대료 등에 따라 달라요.",
+                        source: [{ label: "보건복지부 2026년 주거급여 기준", url: "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1487098" }]
+                    },
+                    basicPension: {
+                        title: "기초연금",
+                        icon: "☀️",
+                        period: "2026 기준",
+                        amount: "월 최대 34만 9,700원(1인) · 55만 9,520원(부부)",
+                        summary: "만 65세 이상 어르신의 노후 소득을 지원해요. 실제 지급액은 소득·재산, 국민연금 수급 여부 등에 따라 달라질 수 있어요.",
+                        eligibility: "2026년 소득인정액 선정기준은 단독가구 월 247만 원, 부부가구 월 395만 2천 원 이하예요. 기준연금액은 최대액이며 모두 같은 금액을 받는 것은 아니에요.",
+                        source: [
+                            { label: "보건복지부 2026년 지급액", url: "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=379797&mid=a10605040000" },
+                            { label: "2026년 선정기준", url: "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1488478" }
+                        ]
+                    },
+                    seniorCare: {
+                        title: "노인맞춤돌봄서비스",
+                        icon: "🤝",
+                        period: "무료 돌봄",
+                        amount: "안부 확인·외출 동행·가사 지원",
+                        summary: "돌봄이 필요한 어르신에게 안전 확인, 사회참여, 생활교육, 이동·가사 지원 등을 제공해요.",
+                        eligibility: "만 65세 이상 기초생활수급자·차상위계층·기초연금수급자 중 독거·조손가구 등 돌봄 필요도에 따라 선정돼요. 이용자 부담금은 무료예요.",
+                        source: [{ label: "보건복지부 노인맞춤돌봄서비스", url: "https://www.mohw.go.kr/menu.es?mid=a10712010400" }]
+                    },
+                    disabilityPension: {
+                        title: "장애인연금",
+                        icon: "🧩",
+                        period: "2026 기준",
+                        amount: "월 최대 43만 9,700원",
+                        summary: "중증장애인의 소득 감소와 장애로 인한 추가 비용을 보전하는 연금이에요.",
+                        eligibility: "만 18세 이상 중증장애인 중 소득인정액이 2026년 단독가구 월 140만 원, 부부가구 월 224만 원 이하일 때 대상 여부를 심사해요.",
+                        source: [{ label: "보건복지부 2026년 장애인연금 안내", url: "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1488505" }]
+                    },
+                    disabilityAllowance: {
+                        title: "장애수당",
+                        icon: "🧩",
+                        period: "2026 기준",
+                        amount: "월 6만 원",
+                        summary: "저소득 등록장애인의 생활 안정을 돕는 수당이에요.",
+                        eligibility: "만 18세 이상 경증장애인 중 기초생활수급자 또는 차상위계층 등이 대상이에요. 장애 정도와 수급 유형을 확인해야 해요.",
+                        source: [{ label: "보건복지부 장애인 수당 안내", url: "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1488505" }]
+                    },
+                    disabledChildAllowance: {
+                        title: "장애아동수당",
+                        icon: "🧩",
+                        period: "2026 기준",
+                        amount: "월 최대 22만 원",
+                        summary: "저소득 장애아동 가구의 추가 양육 부담을 지원해요.",
+                        eligibility: "만 18세 미만 장애아동 중 기초생활수급자·차상위계층 등이 대상이며, 장애 정도와 소득계층에 따라 금액이 달라요.",
+                        source: [{ label: "보건복지부 장애아동수당 안내", url: "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1488505" }]
+                    },
+                    singleParent: {
+                        title: "한부모가족 아동양육비",
+                        icon: "🤝",
+                        period: "2026 기준",
+                        amount: "자녀 1인당 월 23만 원",
+                        summary: "저소득 한부모가족의 자녀 양육비를 매월 지원해요. 일부 청년 한부모·조손가족은 추가 지원도 확인할 수 있어요.",
+                        eligibility: "2026년 기준 중위소득 65% 이하 가구가 기본 대상이에요. 자녀는 18세 미만(고등학교 재학 시 22세 미만까지)이며, 추가 지원은 가족 유형·자녀 나이에 따라 달라요.",
+                        source: [{ label: "성평등가족부 한부모가족 지원 안내", url: "https://www.mogef.go.kr/sp/fam/sp_fam_f006.do" }]
+                    }
+                };
+                const add = (key, reason) => {
+                    const item = catalog[key];
+                    if (item && !recommendations.has(key)) recommendations.set(key, { ...item, reason });
+                };
+                const disabilityKeys = age === "baby" || age === "child" || age === "school"
+                    ? ["disabledChildAllowance"]
+                    : ["disabilityPension", "disabilityAllowance"];
+
+                if (age === "baby") {
+                    add("parentBenefit", "선택하신 연령대가 부모급여 대상 연령과 겹쳐요.");
+                    add("firstMeeting", "출생 후 2년 이내라면 첫만남이용권 신청기한에 해당할 수 있어요.");
+                    add("childAllowance", "2026년 아동수당 지급 연령에 해당해요.");
+                } else if (age === "child") {
+                    add("childAllowance", "2026년 아동수당 지급 연령에 해당해요.");
+                    add("firstMeeting", "출생 후 2년 이내인 경우에만 신청할 수 있어요.");
+                    add("childcare", "돌봄 공백이 있는 만 12세 이하 가정은 이용 가능 여부를 확인해 보세요.");
+                } else if (age === "school") {
+                    add("educationBenefit", "학생 연령대라면 교육급여 대상 여부를 확인할 수 있어요.");
+                    add("schoolCosts", "교육급여와 별도로 교육청별 교육비 지원도 확인할 수 있어요.");
+                } else if (age === "youth") {
+                    add("employment", "청년은 국민취업지원제도 Ⅱ유형 신청 대상 연령에 포함될 수 있어요.");
+                    add("youthHousing", "청년 대상 주거지원 계획을 함께 표시했어요.");
+                } else if (age === "senior") {
+                    add("basicPension", "만 65세 이상 연령대라 기초연금 대상 여부를 확인할 수 있어요.");
+                    add("seniorCare", "돌봄이 필요하다면 무료 노인맞춤돌봄서비스를 확인할 수 있어요.");
+                }
+
+                if (interests.includes("family")) {
+                    add("childcare", "아이 돌봄이 필요하다면 이용 가능 여부를 확인해 보세요.");
+                }
+                if (interests.includes("housing") || situations.includes("basic") || situations.includes("near-poverty")) {
+                    add("housingBenefit", "주거비 부담 또는 저소득 가구가 먼저 확인해 볼 수 있는 제도예요.");
+                }
+                if (interests.includes("youth")) {
+                    add("employment", "취업이나 구직 지원을 원할 때 확인할 수 있는 제도예요.");
+                }
+                if (interests.includes("housing") && age === "youth") {
+                    add("youthHousing", "청년 월세 지원 계획을 함께 확인할 수 있어요.");
+                }
+                if (interests.includes("disability") || situations.includes("disability")) {
+                    disabilityKeys.forEach(key => add(key, "장애 등록 정보를 선택해 관련 수당 후보에 포함했어요."));
+                }
+                if (interests.includes("single-parent") || situations.includes("single-parent")) {
+                    add("singleParent", "한부모가족 항목을 선택해 양육비 지원 후보에 포함했어요.");
+                }
+                if (interests.includes("senior") && age === "senior") {
+                    add("seniorCare", "어르신 돌봄 분야를 선택해 무료 돌봄서비스를 포함했어요.");
+                }
+                if (situations.includes("basic") || situations.includes("near-poverty")) {
+                    if (age === "school") add("educationBenefit", "기초생활·차상위 여부를 선택해 교육급여를 포함했어요.");
+                    if (age === "adult" && interests.length === 0) add("employment", "소득·가구 상황을 심사하는 취업지원제도도 함께 확인해 보세요.");
+                }
+                if (situations.includes("unknown-benefit-class")) {
+                    add("housingBenefit", "계층을 몰라도 소득 기준에 따라 확인할 수 있는 주거급여 후보예요.");
+                    if (age === "adult") add("employment", "계층 확인 전에도 취업지원제도 대상 여부를 살펴볼 수 있어요.");
+                }
+                if (age === "adult" && recommendations.size === 0) {
+                    add("housingBenefit", "성인 연령만으로 자격을 판단할 수 없어 대표적인 주거지원 후보를 보여드려요.");
+                    add("employment", "성인 구직자가 확인할 수 있는 대표 취업지원제도예요.");
+                }
+
+                return Array.from(recommendations.values()).slice(0, 6);
+            }
+
+            function showResults() {
+                const region = form.elements.region.value;
+                const ageSelect = form.elements.age;
+                const ageLabel = ageSelect.options[ageSelect.selectedIndex].textContent;
+                const list = document.querySelector("#recommendation-list");
+                const context = document.querySelector("#result-context");
+                const eligibilityHelp = document.querySelector("#eligibility-help");
+                const recommendations = buildRecommendations();
+                const situations = getCheckedValues("situation");
+
+                context.textContent = `${region} 거주 · ${ageLabel} · 먼저 확인할 제도 ${recommendations.length}개`;
+                eligibilityHelp.hidden = !situations.includes("unknown-benefit-class");
+                list.replaceChildren();
+
+                recommendations.forEach(item => {
+                    const card = document.createElement("article");
+                    card.className = "recommendation";
+                    const top = document.createElement("div");
+                    top.className = "recommendation-top";
+                    const icon = document.createElement("span");
+                    icon.className = "recommendation-icon";
+                    icon.setAttribute("aria-hidden", "true");
+                    icon.textContent = item.icon;
+                    const title = document.createElement("h4");
+                    title.textContent = item.title;
+                    const badge = document.createElement("span");
+                    badge.className = item.planned ? "recommendation-badge planned" : "recommendation-badge";
+                    badge.textContent = item.period;
+                    const amount = document.createElement("p");
+                    amount.className = "recommendation-value";
+                    amount.textContent = item.amount;
+                    const summary = document.createElement("p");
+                    summary.className = "recommendation-summary";
+                    summary.textContent = item.summary;
+                    const reason = document.createElement("p");
+                    reason.className = "recommendation-reason";
+                    const reasonLabel = document.createElement("strong");
+                    reasonLabel.textContent = "추천 이유: ";
+                    reason.append(reasonLabel, document.createTextNode(item.reason));
+                    const eligibility = document.createElement("p");
+                    eligibility.className = "recommendation-eligibility";
+                    eligibility.textContent = `대상 기준: ${item.eligibility}`;
+                    top.append(icon, title, badge);
+                    card.append(top, amount, summary, reason, eligibility);
+                    item.source.forEach(source => {
+                        const link = document.createElement("a");
+                        link.className = "recommendation-source";
+                        link.href = source.url;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        link.textContent = `${source.label} ↗`;
+                        card.append(link);
+                    });
+                    list.append(card);
+                });
+
+                form.hidden = true;
+                results.hidden = false;
+                document.querySelector("#results-title").focus();
+                liveStatus.textContent = `예상 혜택 후보 ${list.children.length}개를 확인했어요. 각 카드에서 공식 기준을 확인할 수 있어요.`;
+            }
+
+            nextButton.addEventListener("click", () => {
+                if (!validateCurrentStep()) return;
+                renderStep(currentStep + 1, true);
+            });
+
+            backButton.addEventListener("click", () => renderStep(currentStep - 1, true));
+
+            form.addEventListener("submit", event => {
+                event.preventDefault();
+                if (!validateCurrentStep()) return;
+                showResults();
+            });
+
+            document.querySelector("#restart-button").addEventListener("click", () => {
+                form.reset();
+                results.hidden = true;
+                form.hidden = false;
+                renderStep(0, true);
+            });
+
+            renderStep(0, false);
+        })();
+    </script>
 </body>
 </html>
