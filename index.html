@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>누구나 받을 수 있는 복지혜택 찾기</title>
+    <style>
+        * {margin:0; padding:0; box-sizing:border-box; font-size:24px;}
+        body {background:#f8fafc; padding:30px; font-family:"Malgun Gothic",sans-serif;}
+        h1 {font-size:36px; text-align:center; margin-bottom:30px; color:#333;}
+        p {text-align:center; margin-bottom:40px; line-height:1.6;}
+        button {display:block; width:100%; padding:30px; background:#4f86f7; color:white; border:none; border-radius:16px; font-size:32px; font-weight:bold; cursor:pointer;}
+        select, .radio {width:100%; padding:20px; margin:20px 0; font-size:26px; border:2px solid #ccc; border-radius:12px;}
+        .card {background:white; padding:25px; border-radius:16px; margin:25px 0; box-shadow:0 2px 8px #00000015;}
+        .notice {background:#fff8cc; padding:20px; border-radius:12px; margin-top:40px; font-size:22px;}
+    </style>
+</head>
+<body>
+    <h1>🤍 누구나 받을 수 있는 복지혜택 찾기</h1>
+    <p>어렵지 않아요<br>받으실 수 있는 혜택을 찾아드려요.<br>몇가지만 알려주면 됩니다.</p>
+
+    <button onclick="goPage2()">✅ 복지 찾기 시작하기</button>
+
+<script>
+function goPage2(){
+    document.body.innerHTML = `
+    <h1>📝 간단하게만 골라주세요</h1>
+    <p>직접 쓰는 것보다, 보고 고르기만 하면 됩니다!</p>
+    <select>
+        <option>1. 거주지가 어딘가요?</option>
+    </select>
+    <select>
+        <option>2. 올해 나이가 어떻게 되세요?</option>
+    </select>
+    <select>
+        <option>3. 같이 사는 식구는 모두 몇 명이에요?</option>
+    </select>
+    <div class="radio">
+        4. 한부모 가정, 장애, 기초수급자에 해당하세요?<br>
+        <input type="radio"> 네 &nbsp;&nbsp; <input type="radio"> 아니오
+    </div>
+    <select>
+        <option>5. 한 달 가족 수입은 어느 정도예요?</option>
+    </select>
+    <button onclick="goPage3()">다음</button>
+    `;
+}
+
+function goPage3(){
+    document.body.innerHTML = `
+    <h1>🎉 지금 신청해 볼 수 있는 혜택이에요!</h1>
+    <div class="card">
+        <h3>▫️ 아동수당</h3>
+        <p>👉 아이 한 명씩 매달 지원금을 받으실 수 있어요</p>
+        <button>신청하는 법 보기</button>
+    </div>
+    <div class="card">
+        <h3>▫️ 기초연금</h3>
+        <p>👉 어르신께 매달 드리는 지원금이에요</p>
+        <button>신청하는 법 보기</button>
+    </div>
+    <div class="notice">
+        💛 참고로 알려드린 것이에요.<br>최종적으로 받을 수 있는지는 가까운 주민센터에서 꼭 확인하셔야 합니다.
+    </div>
+    `;
+}
+</script>
+</body>
+</html>
