@@ -4,8 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f7f2">
-    <meta name="description" content="복지 혜택을 어렵지 않게 찾아보세요. 나에게 맞는 지원 분야를 확인하고 공식 안내로 연결해 드려요.">
-    <title>복지나침반 — 나에게 맞는 복지 찾기</title>
+    <meta name="description" content="아동수당·부모급여·주거급여·기초연금 등 한국 복지 혜택 후보와 2026년 기준을 확인하세요. 주민등록번호 없이 대상 조건을 살펴보고 공식 안내로 연결합니다.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://wakeupalarm0630-luke.github.io/welfare/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="복지나침반">
+    <meta property="og:title" content="복지 혜택 찾기 | 복지나침반">
+    <meta property="og:description" content="아동수당, 부모급여, 주거급여, 기초연금 등 내게 맞는 복지 지원 후보를 확인하고 정부 공식 안내를 찾아보세요.">
+    <meta property="og:url" content="https://wakeupalarm0630-luke.github.io/welfare/">
+    <meta name="twitter:card" content="summary">
+    <title>복지 혜택 찾기 | 복지나침반</title>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "복지나침반",
+            "url": "https://wakeupalarm0630-luke.github.io/welfare/",
+            "description": "한국의 복지 혜택 후보와 공식 안내를 찾는 무료 웹 도구입니다.",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "ko-KR"
+        }
+    </script>
     <style>
         :root {
             color-scheme: light;
@@ -558,6 +579,27 @@
         .how-card h3 { margin-bottom: 7px; font-size: 14px; }
         .how-card p { margin-bottom: 0; color: var(--muted); font-size: 12px; word-break: keep-all; }
 
+        .seo-guide {
+            width: min(930px, calc(100% - 48px));
+            margin: 0 auto 88px;
+        }
+
+        .seo-guide .section-heading { margin-bottom: 28px; }
+        .seo-guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .seo-guide-card { padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+        .seo-guide-card h3 { margin: 0 0 9px; font-size: 15px; }
+        .seo-guide-card p, .seo-guide-card li { color: var(--muted); font-size: 12px; word-break: keep-all; }
+        .seo-guide-card p { margin: 0 0 11px; }
+        .seo-guide-card ul { margin: 0; padding-left: 18px; }
+        .seo-guide-card li + li { margin-top: 5px; }
+        .seo-guide-card a, .seo-guide-faq a { color: var(--green); font-weight: 750; text-underline-offset: 3px; }
+        .seo-guide-faq { margin-top: 38px; }
+        .seo-guide-faq h2 { margin: 0 0 14px; font-size: 20px; letter-spacing: -.04em; }
+        .seo-guide-faq details { padding: 14px 0; border-top: 1px solid var(--line); }
+        .seo-guide-faq details:last-child { border-bottom: 1px solid var(--line); }
+        .seo-guide-faq summary { cursor: pointer; font-size: 13px; font-weight: 750; }
+        .seo-guide-faq details p { margin: 9px 0 0; color: var(--muted); font-size: 12px; word-break: keep-all; }
+
         .site-footer {
             display: flex;
             align-items: flex-start;
@@ -595,6 +637,9 @@
             .how-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; padding: 16px; }
             .how-number { grid-row: span 2; margin-bottom: 0; }
             .how-card h3 { align-self: end; }
+            .seo-guide { width: min(100% - 36px, 560px); margin-bottom: 70px; }
+            .seo-guide-grid { grid-template-columns: 1fr; }
+            .seo-guide-card { padding: 18px; }
             .site-footer { flex-direction: column; gap: 12px; padding-bottom: 30px; }
         }
 
@@ -641,8 +686,8 @@
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-copy">
                 <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>복지 찾기, 어렵지 않게</p>
-                <h1 id="hero-title">몰라서 놓치는 혜택,<br><em>쉽게 찾아봐요.</em></h1>
-                <p class="hero-description">사는 곳과 필요한 도움을 알려주시면, 먼저 살펴볼 복지 정보를 안내해 드릴게요. 복잡한 용어 대신 쉬운 말로 시작해요.</p>
+                <h1 id="hero-title">나에게 맞는 복지 혜택,<br><em>쉽게 찾아봐요.</em></h1>
+                <p class="hero-description">아동수당·부모급여부터 기초연금·주거급여까지, 연령과 상황에 맞는 지원 후보와 공식 안내를 찾아보세요.</p>
                 <a class="button" href="#finder">
                     내게 맞는 복지 찾기
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -821,6 +866,60 @@
                 <article class="how-card"><span class="how-number" aria-hidden="true">02</span><h3>관련 분야를 확인해요</h3><p>살펴볼 만한 제도와 지원 분야를 쉬운 말로 모아드려요.</p></article>
                 <article class="how-card"><span class="how-number" aria-hidden="true">03</span><h3>공식 안내에서 확인해요</h3><p>정확한 자격과 신청 방법은 복지로 또는 주민센터에서 확인해 주세요.</p></article>
             </div>
+        </div>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="guide-title">
+        <div class="section-heading">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>한국 복지 혜택 안내</p>
+            <h2 id="guide-title">복지 혜택, 어떤 제도를 찾을 수 있나요?</h2>
+            <p>연령과 가구 상황에 따라 확인할 수 있는 대표 복지 제도예요. 예상 후보를 살펴본 뒤 담당 기관의 최신 기준과 신청 방법을 확인하세요.</p>
+        </div>
+        <div class="seo-guide-grid">
+            <article class="seo-guide-card">
+                <h3>아이·가족 복지</h3>
+                <p>영아 양육, 출생 초기 비용, 아동 교육과 돌봄을 위한 제도를 찾아보세요.</p>
+                <ul>
+                    <li><a href="https://www.mohw.go.kr/menu.es?mid=a10711030600">부모급여</a> — 영아 양육 지원</li>
+                    <li><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1490257">아동수당</a> — 아동 대상 월별 지원</li>
+                    <li><a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/135200005015">첫만남이용권</a> — 출생 초기 바우처</li>
+                    <li><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1487098">교육급여</a> — 저소득 가구 학생 교육 지원</li>
+                </ul>
+            </article>
+            <article class="seo-guide-card">
+                <h3>주거·청년·일자리 지원</h3>
+                <p>주거비 부담이나 구직 과정에 따라 확인할 수 있는 생활 안정 제도예요.</p>
+                <ul>
+                    <li><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1487098">주거급여</a> — 임차료 또는 집수리 지원</li>
+                    <li><a href="https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do">국민취업지원제도</a> — 취업상담과 구직촉진수당</li>
+                    <li><a href="https://blog.naver.com/mltmkr/224512699261">청년 월세 지원</a> — 2027년 계획, 세부 공고 확인 필요</li>
+                </ul>
+            </article>
+            <article class="seo-guide-card">
+                <h3>어르신·장애·한부모 지원</h3>
+                <p>나이, 장애 정도, 가족 형태, 소득인정액 등 세부 조건에 따라 지원 여부가 달라요.</p>
+                <ul>
+                    <li><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1488478">기초연금</a> — 만 65세 이상 노후 소득 지원</li>
+                    <li><a href="https://www.mohw.go.kr/menu.es?mid=a10712010400">노인맞춤돌봄서비스</a> — 취약 어르신 생활 돌봄</li>
+                    <li><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1488505">장애인연금·장애수당</a> — 장애인 소득 지원</li>
+                    <li><a href="https://www.mogef.go.kr/sp/fam/sp_fam_f006.do">한부모가족 아동양육비</a> — 자녀 양육 지원</li>
+                </ul>
+            </article>
+        </div>
+        <div class="seo-guide-faq" aria-labelledby="guide-faq-title">
+            <h2 id="guide-faq-title">복지 혜택 찾기 자주 묻는 질문</h2>
+            <details>
+                <summary>복지나침반에서 지원 대상 여부가 확정되나요?</summary>
+                <p>아니요. 복지나침반은 선택한 정보와 관련 있는 제도 후보를 보여주는 안내 도구예요. 소득·재산·가구원 수 등을 반영한 최종 자격은 담당 기관에서 확인해야 합니다.</p>
+            </details>
+            <details>
+                <summary>주민등록번호를 입력해야 하나요?</summary>
+                <p>아니요. 주민등록번호를 입력받거나 조회·전송하지 않아요. 계층을 모르는 경우에는 <a href="https://www.bokjiro.go.kr/">복지로의 복지멤버십(맞춤형 급여 안내)</a>에서 본인 인증 후 확인하거나, 주소지 행정복지센터 또는 보건복지상담센터 129에 문의하세요.</p>
+            </details>
+            <details>
+                <summary>복지 지원 금액과 기준은 언제 기준인가요?</summary>
+                <p>결과의 금액과 선정 기준은 표시된 기준연도의 공식 자료를 참고해요. 지역, 가구 상황, 제도 변경에 따라 달라질 수 있으니 각 카드의 공식 출처에서 최신 정보를 확인하세요.</p>
+            </details>
         </div>
     </section>
 
